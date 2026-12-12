@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FERIT ARC — AI Suit System</title>
 <meta name="description" content="FERIT ARC — a futuristic AI suit HUD system with a 3D energy core, live diagnostics and command console.">
+<meta name="theme-color" content="#020810">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='%2322d3ee' stroke-width='7'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23eafcff'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%2338bdf8' stroke-width='4' stroke-dasharray='10 8'/%3E%3C/svg%3E">
 <style>
 :root{
   --accent:#22d3ee; --accent2:#38bdf8; --accent-dim:rgba(34,211,238,.35);
@@ -12,7 +14,10 @@
   --ok:#34d399; --warn:#fbbf24; --danger:#f87171;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
+html,body{height:100%;overflow-x:hidden;overflow-x:clip;max-width:100%}
+img,canvas,video{max-width:100%}
+.logo{text-decoration:none;color:inherit}
+footer a{color:#7fb8cc;text-decoration:none}footer a:hover{color:#eafcff;text-decoration:underline}
 body{
   background:radial-gradient(1200px 700px at 50% 38%,#0a2a4a 0%,#041426 45%,var(--bg) 100%);
   color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
@@ -135,7 +140,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:26px;cursor:point
 #log .good{color:var(--ok)} #log .warn{color:var(--warn)}
 .cmdRow{display:flex;gap:10px;margin-top:12px;align-items:center}
 .cmdRow .prompt{color:var(--accent);font-size:15px}
-#cmd{flex:1;background:rgba(4,18,34,.75);border:1px solid rgba(56,189,248,.4);border-radius:8px;
+#cmd{flex:1;min-width:0;background:rgba(4,18,34,.75);border:1px solid rgba(56,189,248,.4);border-radius:8px;
   color:#eafcff;padding:12px 14px;font-size:14px;outline:none;font-family:inherit}
 #cmd:focus{border-color:var(--accent);box-shadow:0 0 16px var(--accent-dim)}
 #cmd::placeholder{color:#4d7d92}
@@ -179,10 +184,10 @@ body.stealth{--panel:rgba(6,18,30,.6)}
 </div>
 
 <header>
-  <div class="logo">
+  <a class="logo" href="./" aria-label="FERIT ARC home">
     <div class="dot"></div>
     <h1>FERIT <span>ARC</span><small>AI SUIT SYSTEM · MK-IV</small></h1>
-  </div>
+  </a>
   <div class="headRight">
     <div><span class="online">SYSTEM ONLINE</span></div>
     <div><b id="clock">--:--:--</b> · <span id="dateLine">—</span></div>
@@ -276,7 +281,8 @@ body.stealth{--panel:rgba(6,18,30,.6)}
   </section>
 </div>
 
-<footer>FERIT ARC · AI SUIT SYSTEM · BUILT BY FERIT</footer>
+<footer>© <span id="yr">2026</span> FERIT ARC · AI SUIT SYSTEM · BUILT BY FERIT · <a href="./">HOME</a></footer>
+<script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
 
 <script>
 /**
